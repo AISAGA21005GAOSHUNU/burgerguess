@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Burger Guess: AI 畫畫猜字</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🍔</div>
+      <div class="title">
+        <h1>Burger Guess</h1>
+        <p>老師出題 → AI 出圖 → 學生猜字</p>
+      </div>
+    </div>
+
+    <button id="menuBtn" class="iconbtn" aria-label="開啟選單">☰</button>
+  </header>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>🍟 控制台</strong>
+      <button id="closeDrawer" class="iconbtn" aria-label="關閉選單">✕</button>
+    </div>
+
+    <div class="panel">
+      <label class="label">題目（老師輸入）</label>
+      <input id="promptInput" class="input" placeholder="例：牛、豬、杯子、雨傘…" />
+
+      <div class="row">
+        <button id="randomBtn" class="btn ghost">🎲 隨機題</button>
+        <button id="generateBtn" class="btn primary">🍳 生成圖片</button>
+      </div>
+
+      <hr class="sep" />
+
+      <label class="label">遊戲模式</label>
+      <div class="row">
+        <button id="startRoundBtn" class="btn">⏱️ 開始回合</button>
+        <button id="revealNowBtn" class="btn ghost">👀 立刻揭曉</button>
+      </div>
+
+      <label class="label">倒數秒數</label>
+      <input id="secondsInput" class="input" type="number" min="5" max="180" value="30" />
+
+      <label class="label">揭曉方式</label>
+      <select id="revealMode" class="input">
+        <option value="curtain">漢堡紙袋揭開（遮罩往上）</option>
+        <option value="pixel">像素化逐步清晰</option>
+      </select>
+
+      <hr class="sep" />
+
+      <label class="label">AI 生成端點（你的代理）</label>
+      <input id="endpointInput" class="input" placeholder="例：https://your-worker.example.com/generate" />
+      <p class="hint">GitHub Pages 不能藏 key，所以用外部端點代打。也可先用「假圖」模式上課。</p>
+
+      <div class="row">
+        <button id="fakeBtn" class="btn ghost">🧃 用假圖（免 AI）</button>
+        <button id="copyPromptBtn" class="btn ghost">📋 複製題目</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <section class="card">
+      <div class="hud">
+        <div class="pill">題目：<span id="currentPrompt">（尚未設定）</span></div>
+        <div class="pill">⏳ <span id="timerText">未開始</span></div>
+        <div class="pill">回合：<span id="roundText">0</span></div>
+      </div>
+
+      <div class="canvasWrap">
+        <img id="artImg" alt="AI 生成的圖" />
+        <div id="curtain" class="curtain">
+          <div class="bagTop">🧻 Burger Bag</div>
+          <div class="bagBody"></div>
+          <div class="bagStamp">🍔</div>
+        </div>
+        <div id="loading" class="loading" hidden>
+          <div class="spinner"></div>
+          <div>烤圖中…</div>
+        </div>
+      </div>
+
+      <div class="footerRow">
+        <button id="toggleAnswerBtn" class="btn ghost">🙈 隱藏/顯示答案（老師用）</button>
+        <div id="answerBox" class="answer">答案：<span id="answerText">（題目）</span></div>
+      </div>
+    </section>
+
+    <section class="tips">
+      <h2>🍔 小玩法建議</h2>
+      <ul>
+        <li>先遮住圖片，倒數 30 秒，最後 5 秒快速揭開。</li>
+        <li>分組搶答：每組一次只能說一個字。</li>
+        <li>把題目做成「牛+雨傘」「豬+太陽」會更爆笑也更難。</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="overlay" class="overlay" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
